@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Base two is allowed, divisor one is allowed for every base, and the written guards restrict the quantification to valid bases and positive divisors.",
+      "clause": "base-and-positive-divisor",
+      "conclusion": "The same B and n occur in the reversal property and in the criterion n ∣ B ^ 2 - 1, with the equivalence asserted for each pair.",
+      "definitions": "Natural numbers admit exactly the integer bases B at least two and candidate divisors n above zero after the two guards are applied.",
+      "dependencies": "The domain match uses natural number order and the defining bounds in §4.1. The statement imports Mathlib for its natural number operations.",
+      "hypotheses": "The guards 2 ≤ B and 0 < n reproduce the number base and positive integer conditions in the first and third paragraphs of §4.1.",
+      "nonvacuity": "For every eligible base the domain of tested divisors includes n = 1, and the test family for each positive n includes m = n.",
+      "quantifiers": "The target universally quantifies the base B first and then the positive integer n for each allowed base.",
+      "scope_and_credit": "Ayad and Bouchenna ask for arbitrary valid bases in Problem 1. Their Theorem 3 resolves the base-ten specialization of this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trailing zeros of the original expansion become leading zeros of the reversed expansion and contribute zero. Reversing a one-digit expansion preserves its value.",
+      "clause": "canonical-digit-reversal",
+      "conclusion": "Nat.ofDigits B (Nat.digits B m).reverse is the integer called the base-B reverse in the paper. It is the right operand of divisibility by n.",
+      "definitions": "Nat.digits B m lists the canonical digits from low to high place value. Reversing this list and evaluating it by Nat.ofDigits B yields the sum with weights reversed, as in §4.1.",
+      "dependencies": "The reversal term uses Mathlib natural-number digit extraction, list reversal and place-value evaluation at the same base B.",
+      "hypotheses": "The outer guard makes B a valid positional base, and the inner guard makes m positive with a nonzero highest digit in its canonical expansion.",
+      "nonvacuity": "The reversal is defined for every tested multiple, including m = n. At B = 10 and m = 120 the same positional rule yields 21.",
+      "quantifiers": "The reversal term is evaluated at the universally bound base B and positive integer m on each application of the multiple condition.",
+      "scope_and_credit": "The positional definition is due to the paper in §4.1 for this problem. The fixed Trureturing theorem names the same Mathlib expression reverseBase.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner guard excludes zero, and m = n is included with every other positive multiple. The test also includes positive multiples that end in zero.",
+      "clause": "all-positive-multiples",
+      "conclusion": "Each qualifying m satisfies n ∣ Nat.ofDigits B (Nat.digits B m).reverse. This universally quantified property is the left side of the equivalence.",
+      "definitions": "The paper property P_B^* means that n divides the base-B reversal of each positive multiple of n. Both divisibility relations have n on the left.",
+      "dependencies": "The condition uses Mathlib natural-number divisibility together with the positional reversal expression from the preceding source clause.",
+      "hypotheses": "The two premises of the inner implication are m > 0 and n ∣ m. The same base bound and positivity of n are inherited from the outer quantifiers.",
+      "nonvacuity": "For each admitted n, the positive multiple m = n satisfies both guards. At base ten, n = 2 and m = 12 exhibit a failed reversal test.",
+      "quantifiers": "For each B and n, the inner quantifier ranges over every natural m with 0 < m. The arrow from n ∣ m selects exactly the positive multiples.",
+      "scope_and_credit": "This is the all-multiples property defined in §4.1 by Ayad and Bouchenna. The infinitely-many condition in §4.2 is a separate decimal classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since B ≥ 2, natural subtraction in B ^ 2 - 1 agrees with integer subtraction. At B = 2 the right side is n ∣ 3, with positive divisors 1 and 3.",
+      "clause": "necessity-and-sufficiency",
+      "conclusion": "From left to right the property forces n to divide B squared minus one, as asked in Problem 1. From right to left the divisor criterion implies the property, as proved in Proposition 5.",
+      "definitions": "The left side is the §4.1 property defined through integer digit reversal. On the right, the divisor n is applied to the natural number B ^ 2 - 1.",
+      "dependencies": "The target formulates both directions using Mathlib operations. The saved upstream declaration unfolds to this target through reverseBase and HasReverseMultipleProperty.",
+      "hypotheses": "The paper and Lean apply both implications under exactly the base bound and positivity of n. The bound implies B squared is at least four.",
+      "nonvacuity": "The right side holds for n = 1 at every admitted base. At B = 10 the statement specializes to the six positive divisors of 99.",
+      "quantifiers": "The biconditional holds per valid B and positive n, and its left side retains the universal quantifier over all positive multiples m of n.",
+      "scope_and_credit": "Ayad and Bouchenna prove sufficiency in Proposition 5 and ask necessity in Problem 1. The fixed Trureturing result proves the full equivalence for the same unbounded domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "503354a28fd04a98d5a6f144f11461410a466b1aa73cbb94bc2649397f9bebc3",
+  "repository": "lean4human/L4H-20261210-153730-5CB1-AyadBouchennaReverseMultipleDivisors",
+  "reviewer_operation": "site-review-U7mJciPMZqdXtpgtg4X7oPuDIotOu47HoMTwmNYczoc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited clauses account for the domain, positional reversal, the universal test over positive multiples and both implications of the characterization. Section 4.1 defines the two sides on printed page 8, Proposition 5 proves sufficiency on printed pages 8–9, and Problem 1 asks necessity on printed page 9. Theorem 3 gives the decimal instance. The question in §4.2 about infinitely many reversals is a separate target.",
+  "source_digest": "0d98198a8de86b9fb9c3da6dfeb63bf039e5c0f819c19fea33009545ffd46cca",
+  "target_id": "proposition"
+}
