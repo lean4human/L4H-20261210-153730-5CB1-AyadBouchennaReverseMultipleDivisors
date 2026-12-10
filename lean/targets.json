@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153730-5CB1-AyadBouchennaReverseMultipleDivisors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Take the base-$B$ expansion of a positive integer $m$ without leading zeros, reverse its digits, and read the result as an integer $m_B^*$ in base $B$. Zeros that become leading digits have no effect on its value.\n\nIf $n$ divides $m_B^*$ for every positive multiple $m$ of $n$, must $n$ divide $B^2-1$? Proposition 5 gives sufficiency. Equivalently, does the following characterization hold for every such $B$ and $n$?\n\n$$\n\\bigl(\\forall m\\in\\mathbb{Z}_{>0},\\ n\\mid m \\implies n\\mid m_B^*\\bigr)\n\\iff n\\mid (B^2-1).\n$$",
+          "title": "Ayad–Bouchenna Problem 1 on the divisibility of reversed multiples",
+          "value": "The characterization extends Theorem 3 beyond decimal notation. It determines all positive integers that divide every one of their reversed positive multiples by a single divisibility test on the base."
+        },
+        "zh": {
+          "statement": "将正整数 $m$ 写成没有前导零的 $B$ 进制数，把数位逆序后按 $B$ 进制读出整数 $m_B^*$。逆序后出现在开头的零不影响其值。\n\n若 $n$ 的每个正倍数 $m$ 反转后所得的 $m_B^*$ 都能被 $n$ 整除，是否必有 $n$ 整除 $B^2-1$？命题 5 已给出充分性。等价地，以下刻画是否对所有这样的 $B$ 和 $n$ 成立？\n\n$$\n\\bigl(\\forall m\\in\\mathbb{Z}_{>0},\\ n\\mid m \\implies n\\mid m_B^*\\bigr)\n\\iff n\\mid (B^2-1).\n$$",
+          "title": "阿亚德与布谢纳关于倍数反转整除性的第 1 问",
+          "value": "这一刻画把定理 3 推广到任意进制。给定进制，只需检验一个整除条件，就能确定哪些正整数整除各自每个正倍数的反转值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohamed Ayad",
+          "Rachid Bouchenna"
+        ],
+        "locator": "§4.1, Problem 1, printed p. 9. The definition of the base reversal and the divisibility property is on p. 8, and Proposition 5 spans pp. 8–9.",
+        "path": "README.md",
+        "prior_credit": "Webster and Williams posed the decimal question. Ayad and Bouchenna proved the decimal characterization in Theorem 3 and the sufficient direction for every base in Proposition 5. The fixed Trureturing theorem proves the full characterization, including the necessity asked in Problem 1.",
+        "revision": "0cb4ace60312b14ab304c4db4714d98d7918c011",
+        "sha256": "0d98198a8de86b9fb9c3da6dfeb63bf039e5c0f819c19fea33009545ffd46cca"
+      },
+      "state": "preparing",
+      "target_digest": "053ab0e3130c365be07c30be59c247f33f0d60942649c58e4a2a203000da7c30"
+    }
+  }
 }
