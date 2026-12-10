@@ -24,6 +24,30 @@
           "value": "这一刻画把定理 3 推广到任意进制。给定进制，只需检验一个整除条件，就能确定哪些正整数整除各自每个正倍数的反转值。"
         }
       },
+      "review": {
+        "boundary_cases": "Base two, the divisor one and one-digit multiples are included. Zeros shifted into leading places have zero value. Under the base bound, natural subtraction agrees with subtraction in the paper.",
+        "correspondence": {
+          "conclusion": "Problem 1 asks whether the reversal property implies divisibility of the base squared minus one. Proposition 5 yields the converse, so the frozen Lean equivalence records both directions.",
+          "correspondence": "The canonical digit reversal, the quantifiers over bases, divisors and positive multiples, and the order of the two divisibility conditions all agree between the source, manuscript and Lean.",
+          "definitions": "Section 4.1, printed page 8, defines reversal by exchanging positional digit weights and defines the property by testing every positive multiple. Lean uses the reversed Mathlib digit list and the same universal implication.",
+          "hypotheses": "Section 4.1 specifies a number base at least two, a positive candidate divisor and a positive tested multiple. Lean imposes these conditions explicitly on natural numbers.",
+          "reviewer": "site-review-U7mJciPMZqdXtpgtg4X7oPuDIotOu47HoMTwmNYczoc",
+          "scope": "The frozen proposition covers §4.1, Problem 1 for every valid base. Theorem 3 is its decimal specialization. Section 4.2 asks the separate decimal question with infinitely many successful multiples.",
+          "source_statement": "The frozen statement asks for the arbitrary-base characterization in §4.1, Problem 1, printed page 9. The question and the sufficient direction together give the displayed equivalence."
+        },
+        "dependencies": "The frozen target imports Mathlib. The pinned Trureturing theorem uses the same digit operations and divisibility predicates, so unfolding its two public definitions gives the frozen proposition.",
+        "domains": "B, n and m are natural numbers in Lean, guarded by 2 ≤ B, 0 < n and 0 < m. These are exactly the integer ranges of the paper for the three variables.",
+        "evidence": {
+          "audit_sha256": "ca642032e5e9811431afeb976a5ada79f02b37fdfb298d3ddac7beab5d0c8717",
+          "owner_pull_request": 1,
+          "proposal_sha256": "503354a28fd04a98d5a6f144f11461410a466b1aa73cbb94bc2649397f9bebc3"
+        },
+        "nonvacuity": "Each valid base allows n = 1, and for each admitted n the tested multiples include m = n. The base-ten case recovers the six positive divisors of 99.",
+        "preparer": "site-publication-0cb4ace60312b14ab304c4db4714d98d7918c011",
+        "reviewer": "site-review-U7mJciPMZqdXtpgtg4X7oPuDIotOu47HoMTwmNYczoc",
+        "source_sha256": "0d98198a8de86b9fb9c3da6dfeb63bf039e5c0f819c19fea33009545ffd46cca",
+        "target_digest": "053ab0e3130c365be07c30be59c247f33f0d60942649c58e4a2a203000da7c30"
+      },
       "source": {
         "authors": [
           "Mohamed Ayad",
@@ -35,7 +59,7 @@
         "revision": "0cb4ace60312b14ab304c4db4714d98d7918c011",
         "sha256": "0d98198a8de86b9fb9c3da6dfeb63bf039e5c0f819c19fea33009545ffd46cca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "053ab0e3130c365be07c30be59c247f33f0d60942649c58e4a2a203000da7c30"
     }
   }
